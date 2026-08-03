@@ -118,10 +118,7 @@ static void later_callback(void *data)
                                           cdata->env->consumer_tag,
                                           &cdata->env->message.properties));
 
-  SEXP R_fcall = PROTECT(Rf_allocList(2));
-  SET_TYPEOF(R_fcall, LANGSXP);
-  SETCAR(R_fcall, elt->fun);
-  SETCADR(R_fcall, message);
+  SEXP R_fcall = PROTECT(Rf_lang2(elt->fun, message));
   Rf_eval(R_fcall, elt->rho);
 
   UNPROTECT(3);
